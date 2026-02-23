@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Grammar Quiz</title>
+<style>
+body {font-family: Arial; background:#f4f6f9; padding:15px;}
+h1 {text-align:center;}
+.question {background:white;padding:15px;margin:15px 0;border-radius:10px;}
+.correct {color:green; font-weight:bold;}
+.wrong {color:red; font-weight:bold;}
+button {padding:12px 25px;background:#4CAF50;color:white;border:none;border-radius:8px;font-size:16px;width:100%;}
+.result {font-size:20px;margin-top:20px;font-weight:bold;text-align:center;}
+</style>
+</head>
+<body>
+
+<h1>English Grammar Quiz</h1>
+<form id="quizForm"></form>
+<button onclick="checkAnswers()">Submit Answers</button>
+<div class="result" id="result"></div>
+
+<script>
+const questions = [
+["Who is your best friend?","c"],
+["Whose bag is this?","b"],
+["To whom did you give the letter?","c"],
+["Who is the teacher?","c"],
+["Whose car is parked outside?","d"],
+["Whom did you see at the party?","c"],
+["Whose book is this?","c"],
+["With whom are you going?","c"],
+["Who knows the answer?","d"],
+["Whose shoes are these?","d"]
+];
+
+const choices = {
+a:"Who",
+b:"Whose",
+c:"Whom",
+d:"Which"
+};
+
+const form = document.getElementById("quizForm");
+
+questions.forEach((q,i)=>{
+let div=document.createElement("div");
+div.className="question";
+div.innerHTML=`<p>${i+1}. ${q[0]}</p>`;
+for (let key in choices){
+div.innerHTML+=`
+<label>
+<input type="radio" name="q${i}" value="${key}">
+${key}) ${choices[key]}
+</label><br>`;
+}
+div.innerHTML+=`<div id="feedback${i}"></div>`;
+form.appendChild(div);
+});
+
+function checkAnswers(){
+let score=0;
+
+questions.forEach((q,i)=>{
+let selected=document.querySelector('input[name="q'+i+'"]:checked');
+let feedback=document.getElementById("feedback"+i);
+
+if(selected){
+if(selected.value===q[1]){
+score++;
+feedback.innerHTML="✔ Correct";
+feedback.className="correct";
+}else{
+feedback.innerHTML="✘ Wrong";
+feedback.className="wrong";
+}
+}else{
+feedback.innerHTML="⚠ Not answered";
+feedback.className="wrong";
+}
+});
+
+document.getElementById("result").innerHTML=
+"Your Score: "+score+" / "+questions.length;
+}
+</script>
+
+</body>
+</html>
